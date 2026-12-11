@@ -1,0 +1,106 @@
+ANALIZĂ DE SENSIBILITATE • CHIȘINĂU
+Fișă de reproducere, versiunea 2. Calcule, implementare și interpretare realizate cu
+asistență AI. Această arhivă include și rezultatele inițiale pentru comparație.
+
+Rulare din directorul dezarhivat (Python 3.10+, numpy, scipy>=1.9, matplotlib)
+    python3 robust.py
+    python3 analiza.py
+Prima comandă citește cladiri.csv și reutilizează funcțiile termice și MILP din
+studiu.py. A doua regenerează fișa de referință. Pentru o rulare pe alt sistem,
+rotunjirea sau alegerea între soluții egale poate schimba tabelele. Exportul PDF
+verifică amprenta datelor pentru a preveni asocierea unor interpretări vechi cu
+tabele modificate. Analiza numerică poate fi rulată separat. Pentru versiunea 1
+se folosesc instrucțiunile din Citeste.txt.
+
+1. DATE ȘI UNITĂȚI
+Geometria celor 12 clădiri, suprafețele vitrate, tipurile și zonele sunt ipotetice.
+Detaliile bilanțului termic simplificat și coeficienții U se găsesc în Citeste.txt.
+Se estimează doar efectul izolării pereților cu vată minerală de 100 mm.
+Datele inițiale și cele ajustate se găsesc împreună în date_ajustate.csv.
+
+Reper de investiție 997 lei/m² de perete opac, rotunjire la leu pe clădire.
+Ghid CNED pentru sectorul rezidențial, p. 118, vată minerală de 135 kg/m³,
+coloana de 10 cm, prețuri trimestrul II 2023. Bugetele și prețurile scenariilor
+se interpretează în lei constanți de referință. Costurile efective pot diferi.
+https://cned.gov.md/sites/default/files/document/attachments/260129_ghid_ee_imobile_locative_var.fin_.2026.pdf#page=118
+
+Reper pentru consumul inițial, raport publicat de Ministerul Energiei, p. 56
+https://energie.gov.md/sites/default/files/document/attachments/task_1_report_v3_ro.pdf#page=56
+823 847 MWh/an împărțit la 7 916 663 m² încălziți dă aproximativ 104,1 kWh/m²/an.
+Media ponderată a modelului se calculează prin raportul dintre suma consumurilor și
+suma ariilor tuturor nivelurilor. Raportul dintre reper și model este 0,714695.
+Aplicarea acestuia atât înainte, cât și după izolare este o ipoteză explicită.
+Suprafața geometrică brută poate diferi de suprafața încălzită. Compoziția stocului,
+vremea, aporturile interne, ventilarea și reglarea temperaturii pot explica diferențe.
+Ajustarea la o medie unică nu validează economiile individuale. Varianta fără ajustare
+este păstrată în durata.csv și comparatii.csv.
+
+Configurația de iarnă și reperele de producție
+https://ucipe.gov.md/sites/default/files/2025-08/MD%20FS%20for%20new%20CHP%20-%20Final%20Comprehensive%20Report%202025-04-04%20%28EN%29.pdf
+Studiul de fezabilitate Termoelectrica, pp. 55 și 60, 116–117 și 253. Sud funcționează
+separat iarna, Vest este interconectat. Estimările de vârf sunt 547,24 MW, 106,96 MW
+și 83,05 MW. Repartizarea 9/2/1 este inspirată de ponderile de putere, fără pretenții
+de reprezentativitate statistică. Scenariile sunt ipoteze pentru costurile marginale.
+Un exemplu de cercetare anterioară asupra programării renovărilor multianuale
+https://www.sciencedirect.com/science/article/pii/S0378778821005740
+
+2. PROBLEMA DE DECIZIE
+Fiecare clădire i are economie anuală q_i, investiție K_i și an de pornire y=0,1,2,3.
+Investiția se plătește la începutul anului. Prima economie vine la sfârșitul lui.
+Nu se transferă buget între ani. Pentru rata reală r și anul final H,
+A(y) = suma (1+r)^(-t) pentru t de la y+1 până la H.
+VAN = suma pentru toate clădirile finanțate a [q_i c_i A(y_i) − K_i (1+r)^(-y_i)].
+Implicit H=15, r=5%. Pentru durată egală pe clădire, H devine y_i + durata.
+Calculul include doar căldura și investițiile. Sunt excluse degradarea, întreținerea,
+valoarea reziduală, confortul și efectele sanitare. Rezultatul este o VAN parțială.
+
+În testul principal renovarea tuturor cazurilor este obligatorie. 4,5 milioane lei
+pe an reprezintă un plafon ales aproape de costul mediu anual de 4,324 milioane.
+Fiecare calendar respectă aceleași restricții. Pentru cele două clasamente simple,
+clădirile se iau în ordine descrescătoare după consum specific sau kWh/lei. La
+egalitate se folosește ordinea din cladiri.csv. Se alege pentru fiecare prima dată
+compatibilă cu finalizarea tuturor lucrărilor. Analiza separată comparatii.csv permite
+și omiterea unor proiecte. În acest caz se schimbă simultan investiția și ordinea.
+
+3. PRAGUL ȘI INCERTITUDINEA
+c_i = c [1 + d (w_i − media w ponderată cu q_i)]. Ipoteze de referință:
+c = 1,60 lei/kWh, w = (0, 0,25, 1) pentru CET, Vest, Sud. Astfel diferența Sud − CET
+este c d. O diferență de 20% se raportează la medie. Tariful de consum nu intră în calcul.
+Pentru orice calendar j, VAN_j(d) = a_j + b_j d. Calendarul u maximizează a_j.
+Pentru b_j > b_u, intersecția apare la (a_u − a_j)/(b_j − b_u).
+Minimul acestor valori este primul prag pozitiv. La prag există egalitate. Un prag
+mic poate implica un avantaj economic mic. De aceea bugete.csv raportează și avantajul.
+La plafonul de bază sunt enumerate 7 776 de calendare unice. Rezultatele optime sunt
+verificate la cinci valori ale ecartului printr-o formulare binară independentă în SciPy.
+Aceste metode împart intrările. Concordanța verifică optimizarea, nu ipotezele fizice.
+
+Regretul R_j(d) = max_k VAN_k(d) − VAN_j(d) măsoară pierderea față de alegerea cu
+informație perfectă. Maximul unor funcții afine este convex, deci pe un interval
+regretul maxim se atinge la un capăt. Minimax alege cel mai mic regret maxim între
+−10% și +30%. Intervalul a fost ales pentru testarea ambelor semne. Regrete.csv
+conține pierderile în lei pentru calendare fixate și optimul la fiecare ecart.
+Minimax 405 minimizează regretul maxim pe toate combinațiile următoare
+c ∈ {1,2 / 1,6 / 2,0}, r ∈ {3 / 5 / 8}%, multiplicator q ∈ {0,8 / 1 / 1,2},
+w_Vest ∈ {0 / 0,25 / 0,5}, d ∈ {−10 / 0 / 10 / 20 / 30}%.
+Rezultatele din stres.csv sunt evaluări pe grila folosită pentru alegerea soluției.
+În amplasari.csv se recalculează strategia pentru fiecare dintre cele 660 de alocări.
+Frecvențele sunt descriptive. Scenariile nu sunt observații independente.
+
+4. TEST SUPLIMENTAR DE COGENERARE
+cogenerare.csv testează 24 combinații și un control exclusiv pe cazane.
+Se presupune un răspuns proporțional al producției de electricitate și căldură.
+Pentru fiecare kWh termic economisit în regim CET, energia combustibilului evitată
+este (1+e)/0,80 iar electricitatea pierdută e, cu e de 0,25 sau 0,5 kWh electrici
+pe kWh termic. Randamentul brut 80% al Sursei 1 în regim de termoficare este un
+reper mediu. Aplicarea sa la variații marginale este o aproximație de scenariu.
+Pentru cazan, necesarul de gaz este 1/0,90 kWh combustibil pe kWh de căldură.
+Ponderea f a reducerii atribuite cogenerării este 0,5 sau 1 la CET, zero la Sud
+și f sau f/2 la Vest. Restul revine cazanelor. Controlul impune f=0 peste tot.
+Cu preț ipotetic al gazului de 1,4 lei/kWh și raport preț electricitate/gaz de
+1,5, 2 sau 2,5, valoarea netă a căldurii este costul gazului evitat minus valoarea
+electricității pierdute. Se ignoră pierderile marginale de rețea, consumul propriu,
+minimele tehnice, dispecerizarea orară și emisiile electricității de înlocuire.
+Cantitățile de gaz și electricitate din tabel corespund optimului fiecărui scenariu.
+Ultimele șase coloane sunt regretele calendarelor fixate anterior. Avantajul față de
+uniformul recalculat folosește media nouă de preț în fiecare scenariu. Aceste simulări
+verifică transferul între ipoteze, fără calibrare pe date operaționale orare.

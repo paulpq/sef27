@@ -1,0 +1,128 @@
+V3   |   Fișă tehnică de reproducere a calculelor
+Material de lucru generat cu Codex. Inventarul URL-urilor de mai jos indică proveniența
+datelor. Verifică documentele originale și formulează separat propria interpretare.
+
+A. Reproducere
+Din directorul care conține studiu.py, robust.py și directorul v3, rulează
+    python3 v3/experiment.py
+    python3 v3/figuri.py
+Este suficient un mediu Python cu NumPy, SciPy și Matplotlib. Versiunile testate se află
+în requirements.txt. Toate datele necesare sunt incluse local. Pentru refacerea extrasului
+meteo din descărcarea NOAA, rulează opțional python3 v3/extract.py CALE_CSV_NOAA.
+Codul din v3 folosește funcții din studiu.py și robust.py. Pentru rulările v1 și v2
+consultă fișierele de la rădăcină. Fișierele CSV din v3 folosesc punctul zecimal.
+Mediile și medianele acordă fiecărei repartizări aceeași pondere, fără probabilități estimate.
+
+B. Ce descriu blocurile
+catalog.csv reproduce cele 12 rânduri ale celor patru serii alese din tabelul 3, p. 56.
+Sursa UTM descrie fondul locativ din Chișinău și folosește un extras de catalog.
+https://repository.utm.md/bitstream/handle/5014/4151/MI_2004_2_pg_55_58.pdf?isAllowed=y&sequence=1#page=2
+P1–P3 sunt variante de 5 niveluri din seria 135. Catalogul are și variante de 9 niveluri.
+M1–M3 sunt seria 1-464 MC, 9 niveluri. T1–T3 sunt seria 111-143, 9 niveluri.
+C1–C3 sunt seria 102, 5 niveluri. Numărul de niveluri include parterul în model.
+Clasificarea constructivă se bazează pe familiile de proiecte descrise în volumul UTM
+din 2020, pp. 115–116. Pentru 111-143 am presupus familia 143, iar pentru 102 am
+presupus zidărie de calcar. Sufixele și grosimile diferă între variante.
+https://utm.md/wp-content/uploads/2020/05/UTM-CTS-SMD-2020-Volumul-II.pdf#page=115
+Adresele, izolarea existentă, suprafețele opace și circuitul fiecărei clădiri ar trebui
+confirmate separat pentru o decizie la nivel de imobil. Identificatorii sunt locali în v3.
+Cazurile din versiunile precedente au alte geometrii. Rezultatele lor sunt studii separate.
+
+C. Model termic
+Spațiul total A din catalog este o aproximare a ariei încălzite. Spațiul locativ este
+inclus pentru trasabilitate. Amprenta exterioară F=A/(0,85 N), pentru N niveluri.
+Lățime 12 m, lungime F/12, înălțime 2,9 N m. Fațada totală S=2(12+F/12)·2,9 N.
+Arie opacă 0,78 S. Geometria echivalentă ignoră pereții comuni dintre tronsoane.
+Investiție la început de an, 997 lei/m² de perete opac, rotunjită la leu pe clădire.
+Vată minerală de 10 cm, densitate de referință 135 kg/m³, prețuri T2 2023, p. 118.
+https://cned.gov.md/sites/default/files/document/attachments/260129_ghid_ee_imobile_locative_var.fin_.2026.pdf#page=118
+În W/(m² K), U inițial panouri 1,40 sau calcar 1,20. U nou = 1/(1/U + 0,10/0,04).
+Terasa 1,8, planșeul spre sol 0,45, tâmplăria 2,56. Coeficienții sunt analogii din
+tabelul A8.1 pentru clădiri publice, fără măsurători pe seriile individuale.
+https://cned.gov.md/sites/default/files/document/attachments/ghidul_mer_.pdf#page=94
+Coeficientul total H în W/K adună U × suprafață pentru elementele anvelopei și
+1,2 × 1000 × 0,5 × A × 2,9 / 3600 pentru ventilare. Pardoseala este simplificată.
+Q zilnic = 0,024 × max[0, H × (20 − temperatura medie exterioară) − 3 A] kWh
+în zile active. Aporturi gratuite echivalente de 3 W/m². Se schimbă doar pereții.
+Economiile brute rezultă din diferența înainte/după. Se aplică o singură corecție
+multiplicativă la ambele stări, raportul dintre 104,1 și intensitatea modelului brut
+în primele 15 sezoane. Această corecție a economiilor este ipotetică. Raportul
+ministerial de la p. 56 privește apartamente, cu altă structură a stocului. Media
+a fost publicată ulterior perioadei de referință. Testul reține separat doar vremea.
+https://energie.gov.md/sites/default/files/document/attachments/task_1_report_v3_ro.pdf#page=56
+
+D. Date meteorologice și control local
+NOAA GHCN-Daily, stația MD000033815 KISINEV, temperatura medie în zecimi °C,
+octombrie–aprilie, 2000/01 până la 2024/25. Filtrare după marcajul de calitate
+și păstrarea atributelor. Sezoanele sunt identificate prin anul încheierii.
+https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/MD000033815.csv
+https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt
+Sezoane de referință încheiate în 2001–2015, evaluare în 2016–2025. 17 zile
+lipsă în ultimele zece sezoane, interpolate liniar în interiorul sezonului, cu
+valoarea vecină la capete. Verificare suplimentară doar pe 7 sezoane complete.
+Zile active sub 14°C. Grade-zile la baza 20°C în fereastra aleasă. Suma celor trei
+benzi de temperatură din sezoane.csv este economia pe întregul portofoliu în MWh.
+Control extern din tabelele 11 și 16 ale proiectului-pilot, pp. 62, 76, metodologia
+pp. 75–76 și 85. Cele patru secțiuni din 1980–81 sunt grupate în două imobile.
+https://termoelectrica.md/wp-content/uploads/2024/05/Pilot-Project-Final-Report-260617_RO_revised-2.pdf#page=76
+Se compară media aritmetică a celor șase variante cu nouă niveluri cu media secțiunilor
+înainte de echilibrare. Intensitatea în kcal/(m²·K·zi) rezultă prin împărțirea kWh/m²
+la grade-zile și la 0,001163. Perioada exactă, suprafețele și reglarea pot diferi.
+Controlul privește încălzirea de bază. Intervenția reală a fost echilibrarea hidraulică.
+Un exemplu separat, Calea Ieșilor 51/5, are inclusiv intervenții la soclu, subsol,
+etaj tehnic și tâmplărie în documentația de achiziție. Excludem echivalarea acestui
+pachet cu izolarea exclusivă a pereților.
+https://storage.mtender.gov.md/get/5a6c145e-1ec5-4009-991b-8495e8cadda8-1769436796548#page=5
+
+E. Costuri evitate
+Arhitectura rețelei, randamentul global brut în cogenerare al Sursei 1 și ponderile
+puterii de vârf provin din studiul de fezabilitate Termoelectrica, pp. 55, 60, 116–117.
+https://ucipe.gov.md/sites/default/files/2025-08/MD%20FS%20for%20new%20CHP%20-%20Final%20Comprehensive%20Report%202025-04-04%20%28EN%29.pdf
+Ipoteză de repartizare 9 CET, 2 Vest, 1 Sud inspirată din 547,24 / 106,96 / 83,05 MW.
+Se enumeră 12 × C(11,2) = 660 amplasări. Proporția de putere este o aproximare a
+numărului de poziții. Toate scenariile folosesc aceleași variante de bloc.
+Ponderea ipotetică f a căldurii marginale provenite din cogenerare
+                                 sub −5°C     −5 până sub 5°C     5 până sub 14°C
+CET                                0,25            0,75                 1
+Vest                               0               0,5                  1
+Sud                                0               0                    0,25
+Ultima valoare reprezintă ipoteza alimentării parțiale în tranziție. Costurile sunt
+în lei reali. Gaz evitat G=(1−f)/0,9 + f(1+e)/0,8 și electricitate pierdută E=fe,
+în kWh pe kWh termic. c=1,40 × (G−RE), pentru R = preț electricitate / preț gaz
+pe aceeași unitate energetică, e=0,4 kWh electrici pe kWh termic la CET. Prestabilim
+R=2 pentru alegere. Raportul de prețuri variază în teste. Acestea sunt răspunsuri
+proporționale ipotetice. Randamentul mediu, raportul e, prețul gazului și matricea
+f descriu un scenariu. Lipsesc dispecerizarea orară, pierderile marginale de rețea
+și limitele de sarcină pe unitate. Aproximația gazului include gaze la cazane și CET.
+Pragul din parametri.csv este rădăcina diferenței medii de VAN pentru calendarele
+fixe. Se verifică liniaritatea la cinci rapoarte de preț. Pragul depinde de intrări.
+
+F. Comparare
+Toate blocurile sunt obligatorii pentru a izola secvențierea, plafon 6 milioane lei/an
+timp de 4 ani. Nu se reportează fondurile. Orizont comun 15 ani, rată reală 5%,
+fără valoare reziduală. Pentru fiecare sezon-tip se repetă anual profilul mediu
+al perioadei respective. VAN include investiția inițială a fiecărui bloc și beneficiile
+de la sfârșitul anului renovării până la anul 15. Fără beneficii de confort sau mentenanță.
+VAN din rentabilitate.csv tratează cazuri separate, cu investiția la momentul zero.
+Metodele specific și energie folosesc clasamente descrescătoare după consum/m²,
+respectiv kWh economisiți/leu și aleg primul an compatibil cu finalizarea tuturor.
+Uniform folosește un cost mediu pentru toate clădirile, zonal un cost mediu pe circuit.
+Mediile sunt ponderate cu economiile de căldură din referință. Sezonier aplică
+matricea de prețuri fiecărei benzi termice. Minimax limitează pierderea maximă față
+de calendarul ideal în cele patru colțuri R ∈ {1,5, 2,5}, e ∈ {0,25, 0,50}.
+Cele șase calendare sunt fixate înainte de evaluarea pe vremea din perioada de test.
+Optimul ex post servește exclusiv la calculul regretului. Calendarele sunt verificate
+prin fluxuri de numerar anuale. Pentru 36 de cazuri se compară enumerarea cu SciPy MILP.
+Valorile din amplasari_v3.csv și preturi.csv sunt în lei. avantaj_total = sezonier
+minus uniform. aport_regim = sezonier minus zonal. Impactul fizic în calendare.csv
+este cumulat pe 15 ani, fără actualizare. Fiecare slash separă anii, în ordine.
+
+G. Teste suplimentare
+fizica.csv cuprinde 32 de combinații factoriale ale U pentru panou și piatră (±20%),
+ventilării (0,3 sau 0,7 schimburi/h), aporturilor (1,5 sau 4,5 W/m²) și conductivității
+(0,035 sau 0,045 W/mK). Factorul se reestimează pe referință cu calendarele păstrate.
+profiluri.csv recalculează deciziile pentru fiecare convenție de consum. Brut exclude
+corecția de nivel. Ridicat aplică 8 W/m². Eterogen aplică 2/8/6/4 W/m² seriilor P/M/T/C.
+Oprire A testează 10/12/14/12°C, oprire B 14/12/10/12°C, exclusiv ca ipoteze.
+Nu există o probabilitate atribuită scenariilor. Observațiile din simulări sunt dependente.
+Fișierul parametri.csv rezumă intrările de referință și pragul mediu obținut.

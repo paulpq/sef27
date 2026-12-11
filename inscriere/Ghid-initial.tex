@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[romanian]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\title{Optimizarea multianuală a renovării termice a blocurilor din Chișinău pe baza costului marginal evitat al termoficării}
+\author{Plan de lucru pentru Mold SEF 2027}
+\date{}
+
+\begin{document}
+\maketitle
+
+\textbf{Categoria de înscriere} — Științe aplicate \\
+\textbf{Domeniul} — Energetică și termotehnică \\
+\textbf{Termen de înscriere} — 25 decembrie 2026 \\
+\textbf{Perioada concursului} — 15--17 ianuarie 2027
+
+\section{Întrebarea de cercetare}
+Cu același buget anual, în ce condiții se schimbă ordinea renovării blocurilor dacă valoarea căldurii economisite diferă între zonele sistemului de termoficare din Chișinău?
+
+Costul marginal evitat este economia estimată pentru sistem atunci când trebuie să livreze cu o unitate mai puțină de căldură. În analiza economică folosesc costurile evitabile de producție. Tariful plătit de consumator poate fi analizat separat, din perspectiva locatarilor.
+
+\section{Date publice și ipoteze}
+Construiesc aproximativ 12 cazuri reprezentative din patru tipuri de blocuri și trei condiții de alimentare cu căldură. Aceste cazuri sunt combinații modelate de clădiri și regimuri de alimentare.
+
+\begin{itemize}
+  \item Documentez geometria, suprafața încălzită, coeficienții de transfer termic înainte și după renovare și datele de temperatură exterioară.
+  \item Estimez costurile pe baza unor proiecte publice cu lucrări comparabile și folosesc intervale pentru valorile incerte.
+  \item Documentez regimurile de alimentare din studiul de fezabilitate pentru Termoelectrica. Dacă sursele publice nu stabilesc diferența dintre costurile marginale, o variez în simulare.
+  \item Notez unitățile, sursa și pagina fiecărei valori publicate. Marchez ipotezele folosite în scenarii.
+\end{itemize}
+
+\section{Simularea și verificarea}
+\begin{enumerate}
+  \item Verific manual un exemplu cu două blocuri și buget pentru unul singur. Determin cât de mare trebuie să fie diferența dintre costurile marginale pentru ca blocul care economisește mai puțină căldură să devină prioritar.
+  \item Estimez căldura economisită pentru fiecare clădire și interval,
+  \[
+    \Delta Q_i(t) = Q_{i,\text{inițial}}(t) - Q_{i,\mathrm{renovat}}(t).
+  \]
+  Compar ordinul de mărime cu un caz public de renovare, de exemplu un proiect FEERM. Precizez dacă valoarea de referință este estimată sau măsurată.
+  \item Calculez valoarea actualizată netă (VAN) din economiile viitoare și costurile renovării. Fiecare clădire poate fi renovată o singură dată, iar cheltuielile respectă bugetul fiecărui an.
+  \item Compar patru strategii pentru aceleași clădiri, costuri, bugete și același orizont de analiză.
+    \begin{enumerate}
+      \item Prioritate după consumul inițial de căldură pe metru pătrat.
+      \item Prioritate după economia anuală de căldură pe leu investit.
+      \item Optimizarea VAN cu o valoare comună a căldurii economisite.
+      \item Optimizarea VAN cu valori ale căldurii economisite diferențiate pe zone și, dacă datele permit, pe regimuri de producție.
+    \end{enumerate}
+  \item Verific dacă ambele optimizări obțin aceeași VAN maximă când folosesc aceeași valoare a căldurii. Evaluez toate programele cu același model economic. Păstrez apoi programele și le reevaluez în scenarii alternative. Variaz diferența dintre costurile marginale și cel puțin un alt parametru, de exemplu costul renovării.
+\end{enumerate}
+
+\section{Înscrierea și prezentarea}
+\begin{itemize}
+  \item Completez formularul cu titlul, categoria, datele personale, datele coordonatorului și limba de prezentare.
+  \item Până la înscriere, obțin cel puțin o comparație numerică între cele două optimizări. Scriu rezumatul pe baza rezultatului obținut și includ scopul, perioada, etapele, metodele, rezultatele și concluzia. Anexa indică maximum 30 de rânduri și 400 de cuvinte, cu Times New Roman 12 și spațiere de 1,15. Verific instrucțiunile din formular.
+  \item Pregătesc un poster A0 vertical (841 × 1189 mm) și o prezentare de maximum 10 minute. Pentru o eventuală selecție internațională, exersez explicația și în engleză.
+  \item Pun pe poster un tabel comparativ și un grafic al diferenței de VAN în funcție de diferența dintre costurile marginale. Dacă ordinea se schimbă în intervalul testat, indic pragul și explic ce clădiri își schimbă prioritatea.
+  \item Păstrez împreună sursele, datele, codul Python și instrucțiunile de rulare.
+\end{itemize}
+
+Anunțul ediției precizează că proiectul trebuie realizat în 2026. Pentru actualizările din ianuarie urmez instrucțiunile organizatorilor.
+
+\section{Criteriile de jurizare}
+\begin{itemize}
+  \item \textbf{Aplicabilitate și beneficiu economic (30 p.).} Arăt ce decizie se schimbă și ce diferență de VAN rezultă pentru același buget.
+  \item \textbf{Creativitate (20 p.).} Arăt cum locul în care se economisește căldura poate modifica ordinea renovărilor.
+  \item \textbf{Abordare științifică (20 p.).} Documentez datele, verificarea modelului și analiza de sensibilitate.
+  \item \textbf{Complexitate (10 p.).} Leg modelul termic și condițiile de alimentare de bugetele anuale.
+  \item \textbf{Actualitate și noutate (10 p.).} Situez contribuția în contextul termoficării din Chișinău și al studiilor anterioare.
+  \item \textbf{Claritatea prezentării (10 p.).} Explic rezultatul cu un exemplu și un grafic.
+\end{itemize}
+
+\section*{Surse oficiale}
+\begin{itemize}
+  \item \href{https://www.ance.gov.md/node/2075}{Anunțul ANCE pentru Mold SEF 2027}
+  \item \href{https://www.ance.gov.md/node/2074}{Pagina oficială de înregistrare}
+  \item \href{https://ance.gov.md/sites/default/files/regulament_moldsef_ordinmec_1697din2021.pdf}{Regulamentul Mold SEF și anexa}
+\end{itemize}
+\end{document}

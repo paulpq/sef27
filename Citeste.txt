@@ -1,0 +1,72 @@
+Fișă de reproducere • Chișinău • simulare de scenarii
+Cod și interpretare generate cu ajutorul Codex. Exemplu tehnic pentru verificare.
+Folosește o copie pentru experimente proprii. Datele sunt sintetice.
+
+Rulare în directorul dezarhivat, cu Python 3.10+ și numpy, scipy>=1.9, matplotlib
+    python3 optimizare.py
+    python3 studiu.py
+    python3 verifica.py
+    python3 raport.py
+
+Primul program verifică separat exemplul cu două clădiri. Al doilea generează CSV-urile.
+verifica.py recalculează șase valori ale VAN pentru portofoliul obligatoriu prin programare
+dinamică pe submulțimi. Verificarea presupune parametrii de referință. raport.py reproduce
+PDF-ul doar dacă tabelele coincid cu referința, pentru a evita reutilizarea concluziilor
+la schimbarea datelor. Alte versiuni de solver pot returna alte soluții la egalitate.
+
+Intrări și unități
+cladiri.csv conține 12 geometrii inventate pentru experiment. A și B folosesc beton
+prefabricat, C și D calcar. Cifrele 1, 2 și 3 desemnează repartizarea ipotetică
+la CET, Vest și Sud. Fără eșantionare statistică sau adrese reale. Toate au același
+regim de încălzire. Cele 3 zone reprezintă situații de alimentare în sezonul rece.
+Studiul Termoelectrica, pagina PDF 55, descrie Sud izolat și Vest interconectat.
+https://ucipe.gov.md/sites/default/files/2025-08/MD%20FS%20for%20new%20CHP%20-%20Final%20Comprehensive%20Report%202025-04-04%20%28EN%29.pdf#page=55
+
+Ghidul managerului energetic din sectorul public, tabelele A8.1 și A8.4
+https://cned.gov.md/sites/default/files/document/attachments/ghidul_mer_.pdf#page=94
+U inițial în W/(m² K) pentru perete 1,40 sau 1,20, terasă 1,80, sol 0,45, PVC 2,56.
+Costul istoric cu TVA pentru vată minerală de 100 mm este 1 039 lei/m², reper 2018.
+Factorul 1,5 este ipotetic. Costurile sunt estimări bugetare, fără devize locale
+actualizate. Ghidul privește clădiri publice. Se transferă valori pentru elemente
+constructive, sub ipoteza acelorași materiale.
+
+Ghidul CNED pentru sectorul rezidențial, zona climatică II, 3 220 K·zile la baza 20°C.
+https://cned.gov.md/sites/default/files/document/attachments/260129_ghid_ee_imobile_locative_var.fin_.2026.pdf#page=25
+Ipoteze pentru calculul anual simplificat din termic.csv
+Etaj de 3 m. Ventilare 0,5 schimburi/oră. Conductivitatea izolației 0,04 W/(m K).
+U nou = 1/(1/U inițial + 0,10/0,04). Economie în kWh/an = diferența U × aria
+opacă × 3 220 × 24 / 1 000. Celelalte pierderi se păstrează. Fără aporturi solare,
+punți termice, apă caldă, modificări ale confortului sau corecție pentru sol.
+Reducerea estimată, 19,8–29,7%, privește doar intervenția pe pereți.
+CNED a indicat circa 64% pentru pierderi la Calea Ieșilor 51/5, cu lucrări inclusiv
+la fundație, soclu și tâmplărie. Domeniul măsurilor și indicatorii diferă. Această
+comparație oferă context, iar validarea pe consumuri măsurate rămâne deschisă.
+https://www.cned.gov.md/ro/content/primul-bloc-multietajat-renovat-energetic-prin-programul-guvernamental-feerm-inaugurat-la
+
+Interpretarea tabelelor
+Costul evitat mediu c = 1,60 lei/kWh este o ipoteză. Pentru fiecare zonă se aplică
+c × [1 + d × (w − media ponderată a lui w)]. Ponderile sunt economiile anuale
+ale tuturor celor 12 clădiri, w = 0, 0,25 sau 1 pentru CET, Vest sau Sud.
+d variază între −0,30 și +0,40, pas 0,01. Diferența Sud minus CET este c × d.
+Modelul ignoră schimbări orare și efectul cogenerării asupra energiei electrice.
+Gazul echivalent (MWh) și CO₂ echivalent (tone) reprezintă o comparație convențională
+cu un cazan de randament 90% și factorul CNED 0,277 kg CO₂/kWh de gaz. Valorile
+nu estimează dispecerizarea sau emisiile efective ale termoficării.
+
+VAN în lei = economiile de la sfârșitul fiecărui an actualizate la 5% minus investițiile
+de la începutul anilor, actualizate la aceeași dată. Orizont 15 ani, fără valoare
+reziduală. Lucrările se finalizează instantaneu. Bugetul anual expiră. Fără alte beneficii.
+Două clasamente simple acordă prioritate consumului inițial pe m² sau economiei
+anuale pe leu, descrescător, cu ordinea din CSV la egalitate. Se ocupă primul an
+disponibil. Cele două optimizări folosesc programare liniară mixtă cu variabile binare.
+Toate programele se evaluează folosind aceleași costuri zonale în fiecare scenariu.
+
+ordine.csv impune toate renovările, plafon anual 9 milioane lei. Rezultatul izolează
+efectul ordinii. rezultate.csv permite amânarea, cu plafoane de 4, 6 și 9 milioane.
+În acest caz clasamentele simple finanțează și proiecte cu VAN negativă. Compară
+și investițiile. Coloana avantaj_plan_fix_20_lei este repetată pentru fiecare strategie.
+Ea compară programul calculat la +20% cu cel uniform când ecartul efectiv variază.
+sensibilitate.csv variază câte un parametru la 6 milioane și +20%. price este c,
+inflation multiplică prețul istoric, performance multiplică economia, rate este rata
+reală, discount este reducerea la achiziție, rotation permută zonele, west schimbă
+poziția Vestului. Discountul se aplică tuturor proiectelor independent de volum.

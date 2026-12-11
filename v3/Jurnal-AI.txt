@@ -1,0 +1,21 @@
+Inventar de lucru • 12 decembrie 2026
+Instrument: OpenAI Codex. Codul Python inclus în această arhivă a fost generat integral
+în conversația cu Codex, inclusiv funcțiile de optimizare, verificare și vizualizare.
+Codex a căutat documentele, a transcris datele, a ales ipoteze de simulare, a efectuat
+calculele și a produs fișele tehnice. Graficele din Diagnostic-v3.pdf au fost desenate
+de figuri.py cu Matplotlib din CSV-urile experimentului. Datele meteo sunt extrase
+din fișierul stației NOAA. Valorile de catalog și măsurătorile pilot au surse distincte
+în Date-si-metoda.txt. Estimările din model sunt simulate.
+
+Extras al solicitărilor care au condus la codul și analiza din arhivă, în ordine.
+• „Fa tot proiectul”
+• „continua foloseste tot ce ai nevoie”
+• „do whatever you need to do but make sure to be token effective”
+• „ok continue the research and improve the project more, work like you have a phd in this”
+• „continnua cercetarea pana este gata de isef cel putin cat poti acum incearca cat mai bine esti. precizeaza si tipul de blocuri”
+
+Acest extras acoperă cererile principale pentru prototip și iterațiile de simulare.
+Conversația integrală conține și discuția inițială, opțiunile de proiect și cererile
+despre regulament. Păstrează conversația și propriul jurnal de verificări și modificări.
+Ghidul de utilizare AI indicat de Society for Science
+https://sspcdn.blob.core.windows.net/files/Documents/SEP/ISEF/2026/Rules/Generative-AI-Use-Table.pdf
